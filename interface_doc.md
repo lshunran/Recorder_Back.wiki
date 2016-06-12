@@ -117,7 +117,7 @@
 
 ###添加好友
 	请求路径:baseURL/recorder/add
-	客户端发送：
+	客户端发送（POST）：
 		{
 			“phoneNumber”：String									//自己的电话号码
 			"addPhoneNumber"：String  									//要添加的好友的电话号码
@@ -131,4 +131,40 @@
 		{
 			”errCode“: 1
 		}
-		
+
+###添加习惯
+	请求路径:baseURL/recorder/addhabit
+	客户端发送（POST）：
+		{
+			“phoneNumber”：String							"catalog":int
+			"feature":string
+			"name":string
+		}
+	服务器返回：
+		成功：
+		{
+			"errCode": 0
+			"id":string
+		}
+		失败：
+		{
+			”errCode“: 1
+		}
+	
+###添加习惯
+	请求路径:baseURL/recorder/updatehabit
+	客户端发送（POST）：
+		{
+			“phoneNumber”：String							"id":String
+			"score":int //更新原来的分数
+			"date":string //插入新日期
+		}
+	服务器返回：
+		成功：
+		{
+			"errCode": 0
+		}
+		失败：
+		{
+			”errCode“: 1
+		}
