@@ -24,6 +24,7 @@
 			...
 			],
 		“habitList”:[{
+					"habitId":String
 					"catalog":Int,//0代表时间点习惯,1代表时间长度习惯，2代表做没做习惯，3次数习惯
 					"date":["YYYY/MM/DD","YYYY/MM/DD",...],(STRING数组)
 					"feature":String(看catalog是什么这个字段就对应是什么，例如catalo=1，feature就为时间长度习惯下的durationMinutes)
