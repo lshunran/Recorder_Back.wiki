@@ -126,9 +126,13 @@
 		成功：
 		{
 			"errCode": 0
+			"phoneNumber":String
+			"score":int
+			"username":String
 		}
 		失败：
 		{
+			//好友已经存在
 			”errCode“: 1
 		}
 
