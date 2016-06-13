@@ -17,13 +17,13 @@
 		"token":String,
 		"score":Int,
 		"friendList":[{
-					"phoneNumber":String,
+					"phone":String,
 					"username":String,
 					"score":Int
 			},
 			...
 			],
-		“habitList”:[{
+		“HabitList”:[{
 					"habitId":String
 					"catalog":Int,//0代表时间点习惯,1代表时间长度习惯，2代表做没做习惯，3次数习惯
 					"date":["YYYY/MM/DD","YYYY/MM/DD",...],(STRING数组)
@@ -167,6 +167,31 @@
 		成功：
 		{
 			"errCode": 0
+		}
+		失败：
+		{
+			”errCode“: 1
+		}
+		
+###获取习惯
+	请求路径:baseURL/recorder/gethabit
+	客户端发送（POST）：
+		{
+			“phoneNumber”：String				
+		}
+	服务器返回：
+		成功：
+		{
+			"errCode": 0
+			"habitList":[{
+					"habitId":String
+					"catalog":Int,//0代表时间点习惯,1代表时间长度习惯，2代表做没做习惯，3次数习惯
+					"date":["YYYY/MM/DD","YYYY/MM/DD",...],(STRING数组)
+					"feature":String(看catalog是什么这个字段就对应是什么，例如catalo=1，feature就为时间长度习惯下的durationMinutes)
+					"name":String,
+					"score":int,
+					"id":String//谁的习惯就是谁的phoneNumber
+					},...]
 		}
 		失败：
 		{
